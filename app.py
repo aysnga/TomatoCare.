@@ -148,13 +148,30 @@ footer {
     color: white;
     border: none;
 }
-
 /* Upload */
 [data-testid="stFileUploader"] {
-    background-color: white;
-    border: 1px dashed #A8BBAA;
+    background-color: #F1F5EF !important;
+    border: 1.5px dashed #A8BBAA !important;
     border-radius: 13px;
     padding: 15px;
+}
+
+/* Area dalam upload */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #F1F5EF !important;
+    border: none !important;
+}
+
+/* Tulisan upload */
+[data-testid="stFileUploaderDropzone"] * {
+    color: #203D30 !important;
+}
+
+/* Tombol Browse */
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #315B43 !important;
+    color: white !important;
+    border-radius: 8px;
 }
 
 /* Divider */
@@ -384,7 +401,7 @@ elif halaman == "Deteksi Penyakit":
     )
 
     st.markdown(
-        '<div class="subtitle">Unggah gambar untuk mengetahui kategori daun tomat.</div>',
+        '<div class="subtitle">Unggah gambar atau ambil foto langsung untuk mengetahui kategori daun tomat.</div>',
         unsafe_allow_html=True
     )
 
@@ -392,21 +409,36 @@ elif halaman == "Deteksi Penyakit":
     <div class="info-card">
         <h4>📷 Image Detection</h4>
         <p>
-        Pilih gambar daun tomat dengan format JPG, JPEG, atau PNG.
+        Pilih gambar dari perangkat atau gunakan kamera secara langsung.
         Sistem akan menganalisis gambar menggunakan model YOLOv8.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    uploaded_file = st.file_uploader(
-        "Unggah gambar daun tomat",
-        type=["jpg", "jpeg", "png"],
-        key="tomato_upload"
-    )
+    # Pilihan upload dan kamera
+    col_upload, col_camera = st.columns(2)
 
-    if uploaded_file is not None:
+    with col_upload:
+        uploaded_file = st.file_uploader(
+            "📁 Upload Gambar",
+            type=["jpg", "jpeg", "png"],
+            key="tomato_upload"
+        )
 
-        image = Image.open(uploaded_file).convert("RGB")
+    with col_camera:
+        camera_file = st.camera_input(
+            "📸 Ambil Foto Langsung",
+            key="tomato_camera"
+        )
+
+    # Mengambil gambar yang dipilih
+    image_file = camera_file if camera_file is not None else uploaded_file
+
+    if image_file is not None:
+
+        image_asli = Image.open(image_file)
+        image_format = image_asli.format or "JPG"
+        image = image_asli.convert("RGB")
 
         st.markdown("### Preview Gambar")
 
@@ -420,16 +452,20 @@ elif halaman == "Deteksi Penyakit":
             )
 
         with col2:
+            nama_file = getattr(image_file, "name", "Foto kamera")
+
             st.markdown("""
             <div class="info-card">
                 <h4>Informasi Gambar</h4>
-                <p>Nama file: {}
+                <p>
+                Sumber: {} 
                 <br>Format: {}
-                <br>Ukuran: {} × {} piksel</p>
+                <br>Ukuran: {} × {} piksel
+                </p>
             </div>
             """.format(
-                uploaded_file.name,
-                image.format or "RGB",
+                "Kamera langsung" if camera_file is not None else "Upload",
+                image_format,
                 image.width,
                 image.height
             ), unsafe_allow_html=True)
@@ -498,7 +534,6 @@ elif halaman == "Deteksi Penyakit":
 
             else:
                 st.error("Model belum berhasil dimuat.")
-
 
 # ==========================================
 # HALAMAN INFORMASI PENYAKIT

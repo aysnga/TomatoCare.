@@ -148,30 +148,63 @@ footer {
     color: white;
     border: none;
 }
-/* Upload */
+
+/* ============================= */
+/* UPLOAD GAMBAR TOMATOCARE       */
+/* ============================= */
+
 [data-testid="stFileUploader"] {
     background-color: #F1F5EF !important;
     border: 1.5px dashed #A8BBAA !important;
-    border-radius: 13px;
-    padding: 15px;
+    border-radius: 13px !important;
+    padding: 15px !important;
 }
 
-/* Area dalam upload */
 [data-testid="stFileUploaderDropzone"] {
     background-color: #F1F5EF !important;
     border: none !important;
+    border-radius: 13px !important;
 }
 
-/* Tulisan upload */
 [data-testid="stFileUploaderDropzone"] * {
     color: #203D30 !important;
 }
 
-/* Tombol Browse */
 [data-testid="stFileUploaderDropzone"] button {
     background-color: #315B43 !important;
-    color: white !important;
-    border-radius: 8px;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+/* ============================= */
+/* LABEL UPLOAD DAN KAMERA       */
+/* ============================= */
+
+[data-testid="stWidgetLabel"] p {
+    color: #203D30 !important;
+    font-weight: 600 !important;
+}
+
+/* ============================= */
+/* KAMERA LANGSUNG               */
+/* ============================= */
+
+[data-testid="stCameraInput"] {
+    background-color: #F1F5EF !important;
+    border: 1.5px solid #A8BBAA !important;
+    border-radius: 13px !important;
+    padding: 10px !important;
+}
+
+/* ============================= */
+/* TOMBOL KAMERA                 */
+/* ============================= */
+
+[data-testid="stCameraInput"] button {
+    background-color: #315B43 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
 }
 
 /* Divider */

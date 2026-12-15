@@ -181,7 +181,7 @@ hr {
 @st.cache_resource
 def load_model():
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    MODEL_PATH = os.path.join(BASE_DIR, "model", "best.pt")
+    MODEL_PATH = os.path.join(BASE_DIR, "best.pt")
 
     if not os.path.exists(MODEL_PATH):
         raise FileNotFoundError(f"File model tidak ditemukan: {MODEL_PATH}")

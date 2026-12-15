@@ -180,7 +180,13 @@ hr {
 
 @st.cache_resource
 def load_model():
-    return YOLO(os.path.join(os.path.dirname(os.path.abspath(__file__)), "model", "best.pt"))
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    MODEL_PATH = os.path.join(BASE_DIR, "model", "best.pt")
+
+    if not os.path.exists(MODEL_PATH):
+        raise FileNotFoundError(f"File model tidak ditemukan: {MODEL_PATH}")
+
+    return YOLO(MODEL_PATH)
 
 try:
     model = load_model()
@@ -188,8 +194,6 @@ try:
 except Exception as e:
     model_ready = False
     st.error(f"Model gagal dimuat: {e}")
-
-
 # ==========================================
 # SIDEBAR NAVIGASI
 # ==========================================

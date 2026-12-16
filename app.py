@@ -422,6 +422,7 @@ if halaman == "Dashboard":
     """, unsafe_allow_html=True)
 
 
+
 # ==========================================
 # HALAMAN DETEKSI PENYAKIT
 # ==========================================
@@ -448,25 +449,37 @@ elif halaman == "Deteksi Penyakit":
     </div>
     """, unsafe_allow_html=True)
 
-    # Pilihan upload dan kamera
-    col_upload, col_camera = st.columns(2)
+    # PILIH SUMBER GAMBAR
+    pilihan = st.radio(
+        "Pilih sumber gambar:",
+        ["📁 Upload Gambar", "📸 Ambil Foto"],
+        horizontal=True,
+        key="pilihan_sumber"
+    )
 
-    with col_upload:
+    uploaded_file = None
+    camera_file = None
+
+    if pilihan == "📁 Upload Gambar":
+
         uploaded_file = st.file_uploader(
-            "📁 Upload Gambar",
+            "Pilih gambar daun tomat",
             type=["jpg", "jpeg", "png"],
             key="tomato_upload"
         )
 
-    with col_camera:
+        image_file = uploaded_file
+
+    else:
+
         camera_file = st.camera_input(
-            "📸 Ambil Foto Langsung",
+            "Ambil foto daun tomat",
             key="tomato_camera"
         )
 
-    # Mengambil gambar yang dipilih
-    image_file = camera_file if camera_file is not None else uploaded_file
+        image_file = camera_file
 
+    # PROSES GAMBAR
     if image_file is not None:
 
         image_asli = Image.open(image_file)
@@ -475,7 +488,7 @@ elif halaman == "Deteksi Penyakit":
 
         st.markdown("### Preview Gambar")
 
-        col1, col2 = st.columns([1, 1])
+        col1, col2 = st.columns(2)
 
         with col1:
             st.image(
@@ -485,7 +498,6 @@ elif halaman == "Deteksi Penyakit":
             )
 
         with col2:
-            nama_file = getattr(image_file, "name", "Foto kamera")
 
             st.markdown("""
             <div class="info-card">
@@ -518,6 +530,7 @@ elif halaman == "Deteksi Penyakit":
                     result = hasil[0]
 
                 st.markdown("---")
+
                 st.markdown(
                     '<div class="section-title">Hasil Deteksi</div>',
                     unsafe_allow_html=True
@@ -560,12 +573,14 @@ elif halaman == "Deteksi Penyakit":
                         """, unsafe_allow_html=True)
 
                 else:
+
                     st.warning(
                         "Tidak ditemukan objek dengan confidence "
                         "minimal 25%."
                     )
 
             else:
+
                 st.error("Model belum berhasil dimuat.")
 
 # ==========================================

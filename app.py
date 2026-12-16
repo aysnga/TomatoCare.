@@ -39,7 +39,7 @@ footer {
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #203D30;
+    background-color: #203D30 !important;
 }
 
 [data-testid="stSidebar"] * {
@@ -150,27 +150,27 @@ footer {
 }
 
 /* ============================= */
-/* UPLOAD GAMBAR TOMATOCARE       */
+/* UPLOAD GAMBAR TOMATOCARE      */
 /* ============================= */
 
-[data-testid="stFileUploader"] {
+[data-testid="stMain"] [data-testid="stFileUploader"] {
     background-color: #F1F5EF !important;
     border: 1.5px dashed #A8BBAA !important;
     border-radius: 13px !important;
     padding: 15px !important;
 }
 
-[data-testid="stFileUploaderDropzone"] {
+[data-testid="stMain"] [data-testid="stFileUploaderDropzone"] {
     background-color: #F1F5EF !important;
     border: none !important;
     border-radius: 13px !important;
 }
 
-[data-testid="stFileUploaderDropzone"] * {
+[data-testid="stMain"] [data-testid="stFileUploaderDropzone"] * {
     color: #203D30 !important;
 }
 
-[data-testid="stFileUploaderDropzone"] button {
+[data-testid="stMain"] [data-testid="stFileUploaderDropzone"] button {
     background-color: #315B43 !important;
     color: #FFFFFF !important;
     border: none !important;
@@ -181,27 +181,42 @@ footer {
 /* LABEL UPLOAD DAN KAMERA       */
 /* ============================= */
 
-[data-testid="stWidgetLabel"] p {
+[data-testid="stMain"] [data-testid="stWidgetLabel"] p {
     color: #203D30 !important;
     font-weight: 600 !important;
+}
+
+/* ============================= */
+/* PILIHAN SUMBER GAMBAR         */
+/* ============================= */
+
+[data-testid="stMain"] [data-testid="stRadio"] label {
+    opacity: 1 !important;
+}
+
+[data-testid="stMain"] [data-testid="stRadio"] label p,
+[data-testid="stMain"] [data-testid="stRadio"] label span {
+    color: #203D30 !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] {
+    gap: 20px !important;
 }
 
 /* ============================= */
 /* KAMERA LANGSUNG               */
 /* ============================= */
 
-[data-testid="stCameraInput"] {
+[data-testid="stMain"] [data-testid="stCameraInput"] {
     background-color: #F1F5EF !important;
     border: 1.5px solid #A8BBAA !important;
     border-radius: 13px !important;
     padding: 10px !important;
 }
 
-/* ============================= */
-/* TOMBOL KAMERA                 */
-/* ============================= */
-
-[data-testid="stCameraInput"] button {
+[data-testid="stMain"] [data-testid="stCameraInput"] button {
     background-color: #315B43 !important;
     color: #FFFFFF !important;
     border-radius: 8px !important;
@@ -220,43 +235,8 @@ hr {
     padding: 25px;
 }
 
-/* ============================= */
-/* PERBAIKAN TEKS PILIHAN GAMBAR  */
-/* ============================= */
-
-[data-testid="stRadio"] label {
-    opacity: 1 !important;
-    color: #203D30 !important;
-}
-
-[data-testid="stRadio"] label p,
-[data-testid="stRadio"] label div,
-[data-testid="stRadio"] label span {
-    color: #203D30 !important;
-    opacity: 1 !important;
-    font-weight: 600 !important;
-}
-
-/* Memperjelas teks pilihan */
-[data-testid="stRadio"] [role="radiogroup"] {
-    gap: 20px !important;
-}
-
-/* Warna tombol upload */
-[data-testid="stFileUploader"] button {
-    background-color: #315B43 !important;
-    color: white !important;
-}
-
-/* Memperjelas tulisan area upload */
-[data-testid="stFileUploaderDropzone"] p {
-    color: #203D30 !important;
-    opacity: 1 !important;
-}
-
 </style>
 """, unsafe_allow_html=True)
-
 
 # ==========================================
 # MEMUAT MODEL YOLOv8

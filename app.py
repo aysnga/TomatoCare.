@@ -220,6 +220,40 @@ hr {
     padding: 25px;
 }
 
+/* ============================= */
+/* PERBAIKAN TEKS PILIHAN GAMBAR  */
+/* ============================= */
+
+[data-testid="stRadio"] label {
+    opacity: 1 !important;
+    color: #203D30 !important;
+}
+
+[data-testid="stRadio"] label p,
+[data-testid="stRadio"] label div,
+[data-testid="stRadio"] label span {
+    color: #203D30 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+
+/* Memperjelas teks pilihan */
+[data-testid="stRadio"] [role="radiogroup"] {
+    gap: 20px !important;
+}
+
+/* Warna tombol upload */
+[data-testid="stFileUploader"] button {
+    background-color: #315B43 !important;
+    color: white !important;
+}
+
+/* Memperjelas tulisan area upload */
+[data-testid="stFileUploaderDropzone"] p {
+    color: #203D30 !important;
+    opacity: 1 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
